@@ -1,0 +1,137 @@
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Layout ===== */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4e9f2;
+    color: #333;
+    font-size: 16px;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+header, footer {
+    text-align: center;
+    padding: 20px;
+    background-color: purple;
+    color: white;
+}
+
+/* ===== Navigation ===== */
+nav a {
+    display: inline-block;
+    padding: 10px 15px;
+    margin: 5px;
+    background-color: pink;
+    color: #333;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* ===== Cards ===== */
+.card {
+    width: 500px;
+    padding: 20px;
+    border: 2px solid #999;
+    border-radius: 12px;
+    background-color: white;
+    margin: 20px auto;
+    margin-bottom: 25px;
+}
+
+/* Cascade demonstration:
+   .card .intro wins over .intro because it has greater specificity. */
+.intro {
+    color: green;
+}
+
+.card .intro {
+    color: rgb(160, 50, 100);
+    font-weight: bold;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+/* ===== ID and Positioning ===== */
+#about {
+    position: relative;
+    border-color: #e75480;
+    background-color: #fff0f5;
+}
+
+#about::after {
+    content: "PROFILE";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: orange;
+    color: white;
+    padding: 5px;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+/* ===== Selectors ===== */
+.card p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.skills-list {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.skills-list > li {
+    background-color: pink;
+    color: black;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+/* ===== Display and Visibility ===== */
+.hide-none {
+    display: none;
+}
+
+/* visibility:hidden keeps the element's space. 
+   display:none removes the element and its space. */
+.hide-visibility {
+    visibility: hidden;
+}
+
+/* ===== Overflow ===== */
+.scroll-box {
+    height: 120px;
+    overflow: auto;
+}
+
+/* Box model computation:
+   With border-box, the rendered width is 500px total.
+   Content = 500px - 40px padding - 4px border = 456px.
+   Total rendered width = 456px + 40px + 4px = 500px. */
+
+/* Reflection Questions:
+
+1. One rule won because it had higher specificity. The .card .intro selector
+   is more specific than .intro, so its declarations take priority.
+
+2. If box-sizing were content-box:
+   500px content + 40px padding + 4px border = 544px rendered width.
+
+3. I would use visibility:hidden when I want to hide an element but keep
+   its space on the page. display:none is better when I want the element
+   completely removed from the layout.
+*/
